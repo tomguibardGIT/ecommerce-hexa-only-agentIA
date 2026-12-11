@@ -1,0 +1,27 @@
+@startuml "Diagramme des cas d'utilisations"
+top to bottom direction
+
+actor Visiteur as Vis
+actor Utilisateur as Uti
+
+package "Site internet" {
+  usecase "Se connecter"
+  usecase "S'inscrire"
+  usecase "Commander des produits"
+  usecase "Rechercher des produits"
+  usecase "Voir ses commandes"
+  usecase "Ajouter des adresses"
+}
+
+Uti --> Vis
+Uti - "Se connecter"
+Vis - "Rechercher des produits"
+Vis - "Commander des produits"
+Uti - "Voir ses commandes"
+Uti - "Ajouter des adresses"
+"Se connecter" ..> "S'inscrire" : include
+"S'inscrire" ..> "Commander des produits" :extend
+"S'inscrire" ..> "Voir ses commandes" :extend
+"S'inscrire" ..> "Ajouter des adresses" :extend
+"Commander des produits" ..> "Rechercher des produits" :include
+@enduml
