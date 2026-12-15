@@ -1,0 +1,39 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: ../src/
+        exclude:
+            - ../src/Domain/
+            - ../src/Application/Port/
+            - ../src/Application/Account/AccountSnapshot.php
+            - ../src/Application/Identity/Unauthenticated.php
+            - ../src/Infrastructure/Persistence/Sqlite/SqliteSchema.php
+            - ../src/Kernel.php
+
+    App\Infrastructure\Persistence\Sqlite\SqliteConnection:
+        arguments:
+            $projectDir: '%kernel.project_dir%'
+
+    App\Domain\Catalog\ProductRepository:
+        alias: App\Infrastructure\Persistence\Sqlite\SqliteProductRepository
+
+    App\Domain\Catalog\CategoryRepository:
+        alias: App\Infrastructure\Persistence\Sqlite\SqliteCategoryRepository
+
+    App\Domain\Identity\UserRepository:
+        alias: App\Infrastructure\Persistence\Sqlite\SqliteUserRepository
+
+    App\Domain\Ordering\AddressRepository:
+        alias: App\Infrastructure\Persistence\Sqlite\SqliteAddressRepository
+
+    App\Domain\Ordering\OrderRepository:
+        alias: App\Infrastructure\Persistence\Sqlite\SqliteOrderRepository
+
+    App\Application\Port\PasswordHasher:
+        alias: App\Infrastructure\Security\NativePasswordHasher
+
+    App\Application\Port\IdentitySession:
+        alias: App\Infrastructure\Session\SymfonyIdentitySession
